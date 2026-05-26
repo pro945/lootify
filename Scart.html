@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Page</title>
+   <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        #mymenu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin: 20px;
+        }
+
+        .menu-left, .menu-right {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .menu-left { margin-left: 30px; }
+
+        #mymenu ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            background: #333;
+            border-radius: 5px;
+        }
+
+        #mymenu ul li a:hover { background: #555; }
+
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+            justify-content: center;
+        }
+
+        .product-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 250px;
+        }
+
+        .product-image { width: 100%; height: auto; }
+
+        .add-to-cart {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .add-to-cart:hover { background: #218838; }
+    </style>
+</head>
+<body>
+
+ <!-- ✅ Updated Menu with Cart Near the Left -->
+<div id="mymenu">
+    <ul class="menu-left">
+        <li><a href="Mcart.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart4" viewBox="0 0 16 16">
+  <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l.5 2H5V5zM6 5v2h2V5zm3 0v2h2V5zm3 0v2h1.36l.5-2zm1.11 3H12v2h.61zM11 8H9v2h2zM8 8H6v2h2zM5 8H3.89l.5 2H5zm0 5a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>
+</svg></a></li> <!-- Cart Link Almost at Left -->
+    </ul>
+    <ul class="menu-right">
+        <li><input type="text" id="searchBar" placeholder="Search items..."></li> 
+        <li><a><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+        </svg></a></li>
+        <li><a href="Menu.html"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house" viewBox="0 0 16 16">
+            <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/>
+        </svg></a></li>
+    </ul>
+</div>
+
+
+
+    <!-- ✅ Product Grid -->
+    <div class="products-container" id="products-container"></div>
+
+    <script>
+        // Product data array with 12 products
+        const products = [
+            { id: 1, name: "Product 1", desc: "Description of product 1.", price: 49.99, img: "https://via.placeholder.com/250" },
+            { id: 2, name: "Product 2", desc: "Description of product 2.", price: 59.99, img: "https://via.placeholder.com/250" },
+            { id: 3, name: "Product 3", desc: "Description of product 3.", price: 69.99, img: "https://via.placeholder.com/250" },
+            { id: 4, name: "Product 4", desc: "Description of product 4.", price: 79.99, img: "https://via.placeholder.com/250" },
+            { id: 5, name: "Product 5", desc: "Description of product 5.", price: 89.99, img: "https://via.placeholder.com/250" },
+            { id: 6, name: "Product 6", desc: "Description of product 6.", price: 99.99, img: "https://via.placeholder.com/250" },
+            { id: 7, name: "Product 7", desc: "High-quality item with amazing features.", price: 109.99, img: "https://via.placeholder.com/250" },
+            { id: 8, name: "Product 8", desc: "Premium product for daily use.", price: 119.99, img: "https://via.placeholder.com/250" },
+            { id: 9, name: "Product 9", desc: "Innovative design and powerful performance.", price: 129.99, img: "https://via.placeholder.com/250" },
+            { id: 10, name: "Product 10", desc: "Top-selling product loved by customers.", price: 139.99, img: "https://via.placeholder.com/250" },
+            { id: 11, name: "Product 11", desc: "Must-have item for tech lovers.", price: 149.99, img: "https://via.placeholder.com/250" },
+            { id: 12, name: "Product 12", desc: "Perfect for professionals and enthusiasts.", price: 159.99, img: "https://via.placeholder.com/250" }
+        ];
+
+        const productsContainer = document.getElementById("products-container");
+
+        // Function to generate product cards
+        function generateProducts() {
+            products.forEach(product => {
+                const productDiv = document.createElement("div");
+                productDiv.classList.add("product-container");
+                productDiv.innerHTML = `
+                    <img class="product-image" src="${product.img}" alt="${product.name}">
+                    <h2>${product.name}</h2>
+                    <p>${product.desc}</p>
+                    <p><strong>Price: $${product.price}</strong></p>
+                    <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    <p id="cart-message-${product.id}" style="color: green; display: none;">Added to cart!</p>
+                `;
+                productsContainer.appendChild(productDiv);
+            });
+        }
+
+        // Function to handle Add to Cart
+        function addToCart(productId) {
+            document.getElementById(`cart-message-${productId}`).style.display = "block";
+            setTimeout(() => {
+                document.getElementById(`cart-message-${productId}`).style.display = "none";
+            }, 2000);
+        }
+
+        // Call function to generate products dynamically
+        generateProducts();
+        
+        // Function to handle Add to Cart with animation
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Animate product image flying into the cart
+    animateProductToCart(productId);
+}
+
+// Function to animate product moving to the cart
+function animateProductToCart(productId) {
+    const productImage = document.querySelector(`.product-container:nth-child(${productId}) .product-image`);
+    if (!productImage) return;
+
+    const cartIcon = document.querySelector("#mymenu .menu-left a"); // Target the cart icon
+
+    // Clone the product image
+    const flyingImage = productImage.cloneNode(true);
+    flyingImage.style.position = "fixed";
+    flyingImage.style.width = "50px"; 
+    flyingImage.style.zIndex = "1000";
+    flyingImage.style.transition = "all 1s ease-in-out";
+    document.body.appendChild(flyingImage);
+
+    // Get the positions
+    const imgRect = productImage.getBoundingClientRect();
+    const cartRect = cartIcon.getBoundingClientRect();
+
+    flyingImage.style.left = imgRect.left + "px";
+    flyingImage.style.top = imgRect.top + "px";
+
+    // Animate to cart position
+    setTimeout(() => {
+        flyingImage.style.left = cartRect.left + "px";
+        flyingImage.style.top = cartRect.top + "px";
+        flyingImage.style.opacity = "0";
+        flyingImage.style.transform = "scale(0.1)";
+    }, 100);
+
+    // Remove cloned image after animation
+    setTimeout(() => {
+        document.body.removeChild(flyingImage);
+    }, 1000);
+}
+
+document.getElementById("searchBar").addEventListener("input", function () {
+    const query = this.value.toLowerCase();
+    const productContainers = document.querySelectorAll(".product-container");
+    let found = false; // Track if any product is found
+
+    productContainers.forEach(product => {
+        const productName = product.querySelector("h2").textContent.toLowerCase();
+        const productDesc = product.querySelector("p").textContent.toLowerCase();
+
+        if (productName.includes(query) || productDesc.includes(query)) {
+            product.style.display = "block";
+            found = true;
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    // Handle "out of stock" message
+    let message = document.getElementById("outOfStockMessage");
+    if (!message) {
+        message = document.createElement("p");
+        message.id = "outOfStockMessage";
+        message.style.color = "red";
+        message.style.fontWeight = "bold";
+        message.style.textAlign = "center";
+        message.style.display = "none"; // Hide by default
+        message.textContent = "This product is out of stock.";
+        document.querySelector(".products-container").appendChild(message);
+    }
+
+    message.style.display = found ? "none" : "block";
+});
+
+    </script>
+
+</body>
+</html>
